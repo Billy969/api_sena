@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>API CRUD Usuarios — SENA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <span class="logo-s">S</span>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">SENA</span>
+        <span class="logo-sub">Gestión CRUD</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard', this)">
+        <span class="nav-icon">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity=".5"/><rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity=".5"/><rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity=".3"/></svg>
+        </span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="usuarios" onclick="switchView('usuarios', this)">
+        <span class="nav-icon">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="8" cy="6" r="3.5" fill="currentColor"/><path d="M1 16c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.5" fill="currentColor" opacity=".5"/><path d="M17 15c1.2.4 2.5 1.2 2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>
+        </span>
+        <span>Usuarios</span>
+      </button>
+      <button class="nav-item" data-view="nuevo" onclick="switchView('nuevo', this)">
+        <span class="nav-icon">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v6M7 10h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>Nuevo Usuario</span>
+      </button>
+      <button class="nav-item" data-view="productos" onclick="switchView('productos', this)">
+        <span class="nav-icon">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h8M6 10h5M6 13h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <span>Productos</span>
+      </button>
+      <button class="nav-item" data-view="nuevo-producto" onclick="switchView('nuevo-producto', this)">
+        <span class="nav-icon">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v6M7 10h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>Nuevo Producto</span>
+      </button>
+      <button class="nav-item" data-view="login" onclick="switchView('login', this)">
+        <span class="nav-icon">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 9V6a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span>Login</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-dot"></div>
+      <span>API Conectada</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="toggleSidebar()">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="breadcrumb">
+          <span id="breadcrumb-text">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="api-badge">
+          <span class="pulse"></span>
+          <span>localhost:5000</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEWS -->
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="view-header">
+          <h1 class="view-title">Dashboard</h1>
+          <p class="view-sub">Bienvenido al sistema de gestión de usuarios</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card accent">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="7" r="4" fill="currentColor"/><path d="M2 21c0-4.418 3.134-8 7-8s7 3.582 7 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="18" cy="8" r="3" fill="currentColor" opacity=".5"/><path d="M20 19c1.5.5 3 1.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-num" id="stat-total">—</span>
+              <span class="stat-label">Total Usuarios</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon muted">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M8 8h5M8 16h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-num" id="stat-productos">—</span>
+              <span class="stat-label">Total Productos</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon muted">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="currentColor" opacity=".4"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-num">Flask</span>
+              <span class="stat-label">Backend</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon muted">
+              <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5" rx="9" ry="3" stroke="currentColor" stroke-width="1.5"/><path d="M3 5v14c0 1.657 4.03 3 9 3s9-1.343 9-3V5" stroke="currentColor" stroke-width="1.5"/><path d="M3 12c0 1.657 4.03 3 9 3s9-1.343 9-3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-num">MySQL</span>
+              <span class="stat-label">Base de datos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint-grid">
+          <h2 class="section-title">Endpoints disponibles</h2>
+          <div class="endpoint-list">
+            <div class="endpoint-item"><span class="method get">GET</span><span class="ep-path">/usuarios</span><span class="ep-desc">Listar todos los usuarios</span></div>
+            <div class="endpoint-item"><span class="method post">POST</span><span class="ep-path">/nuevo_usuario</span><span class="ep-desc">Crear un nuevo usuario</span></div>
+            <div class="endpoint-item"><span class="method put">PUT</span><span class="ep-path">/actualizar_usuario/:id</span><span class="ep-desc">Actualizar datos de usuario</span></div>
+            <div class="endpoint-item"><span class="method delete">DELETE</span><span class="ep-path">/eliminar_usuario/:id</span><span class="ep-desc">Eliminar un usuario</span></div>
+            <div class="endpoint-item"><span class="method get">GET</span><span class="ep-path">/productos</span><span class="ep-desc">Listar todos los productos</span></div>
+            <div class="endpoint-item"><span class="method get">GET</span><span class="ep-path">/producto/:id</span><span class="ep-desc">Obtener producto por ID</span></div>
+            <div class="endpoint-item"><span class="method post">POST</span><span class="ep-path">/nuevo_producto</span><span class="ep-desc">Crear un nuevo producto</span></div>
+            <div class="endpoint-item"><span class="method put">PUT</span><span class="ep-path">/actualizar_producto/:id</span><span class="ep-desc">Actualizar producto</span></div>
+            <div class="endpoint-item"><span class="method delete">DELETE</span><span class="ep-path">/eliminar_producto/:id</span><span class="ep-desc">Eliminar un producto</span></div>
+            <div class="endpoint-item"><span class="method post">POST</span><span class="ep-path">/login</span><span class="ep-desc">Verificar credenciales</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USUARIOS -->
+      <section class="view" id="view-usuarios">
+        <div class="view-header">
+          <h1 class="view-title">Usuarios</h1>
+          <p class="view-sub">Gestiona los usuarios del sistema</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M15 15l-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Buscar por nombre o email..." oninput="filterTable(this.value)"/>
+          </div>
+          <button class="btn-primary" onclick="cargarUsuarios()">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v10M5 8l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Actualizar
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="tabla-usuarios">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Contraseña</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-usuarios">
+              <tr class="empty-row">
+                <td colspan="5">
+                  <div class="empty-state">
+                    <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5" opacity=".3"/><path d="M16 24c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8-8-3.582-8-8z" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>
+                    <p>Haz clic en <strong>Actualizar</strong> para cargar los usuarios</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NUEVO USUARIO -->
+      <section class="view" id="view-nuevo">
+        <div class="view-header">
+          <h1 class="view-title">Nuevo Usuario</h1>
+          <p class="view-sub">Registra un nuevo usuario en el sistema</p>
+        </div>
+
+        <div class="form-card">
+          <div class="form-group">
+            <label class="form-label">Nombre completo</label>
+            <input type="text" id="nuevo-nombre" class="form-input" placeholder="Ej: Juan Pérez"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" id="nuevo-email" class="form-input" placeholder="correo@ejemplo.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" id="nuevo-pass" class="form-input" placeholder="Mínimo 6 caracteres"/>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary large" onclick="crearUsuario()">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v6M7 10h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Crear Usuario
+            </button>
+            <button class="btn-ghost" onclick="limpiarFormNuevo()">Limpiar</button>
+          </div>
+          <div id="msg-nuevo" class="form-msg"></div>
+        </div>
+      </section>
+
+      <!-- LOGIN -->
+      <section class="view" id="view-login">
+        <div class="view-header">
+          <h1 class="view-title">Login</h1>
+          <p class="view-sub">Verifica credenciales de usuario</p>
+        </div>
+
+        <div class="form-card">
+          <div class="form-group">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" id="login-email" class="form-input" placeholder="correo@ejemplo.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" id="login-pass" class="form-input" placeholder="Tu contraseña"/>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary large" onclick="verificarLogin()">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 9V6a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Verificar
+            </button>
+            <button class="btn-ghost" onclick="limpiarFormLogin()">Limpiar</button>
+          </div>
+          <div id="msg-login" class="form-msg"></div>
+        </div>
+      </section>
+
+      <!-- PRODUCTOS -->
+      <section class="view" id="view-productos">
+        <div class="view-header">
+          <h1 class="view-title">Productos</h1>
+          <p class="view-sub">Gestiona el catálogo de productos del sistema</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M15 15l-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="text" id="search-productos" class="search-input" placeholder="Buscar por nombre o descripción..." oninput="filtrarProductos(this.value)"/>
+          </div>
+          <button class="btn-primary" onclick="cargarProductos()">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v10M5 8l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Actualizar
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-productos">
+              <tr class="empty-row">
+                <td colspan="6">
+                  <div class="empty-state">
+                    <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="4" stroke="currentColor" stroke-width="1.5" opacity=".3"/><path d="M16 20h16M16 26h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>
+                    <p>Haz clic en <strong>Actualizar</strong> para cargar los productos</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NUEVO PRODUCTO -->
+      <section class="view" id="view-nuevo-producto">
+        <div class="view-header">
+          <h1 class="view-title">Nuevo Producto</h1>
+          <p class="view-sub">Registra un nuevo producto en el catálogo</p>
+        </div>
+
+        <div class="form-card">
+          <div class="form-group">
+            <label class="form-label">Nombre del producto</label>
+            <input type="text" id="np-nombre" class="form-input" placeholder="Ej: Laptop Lenovo IdeaPad"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descripción</label>
+            <input type="text" id="np-desc" class="form-input" placeholder="Ej: Intel i5, 8GB RAM, 256GB SSD"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio</label>
+            <input type="number" id="np-precio" class="form-input" placeholder="Ej: 2500000" min="0" step="100"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock</label>
+            <input type="number" id="np-stock" class="form-input" placeholder="Ej: 10" min="0"/>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary large" onclick="crearProducto()">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v6M7 10h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Crear Producto
+            </button>
+            <button class="btn-ghost" onclick="limpiarFormProducto()">Limpiar</button>
+          </div>
+          <div id="msg-nuevo-producto" class="form-msg"></div>
+        </div>
+      </section>
+
+    </div><!-- /content -->
+  </main>
+
+  <!-- MODAL EDITAR -->
+  <div class="modal-overlay" id="modal-overlay" onclick="cerrarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Editar Usuario</h3>
+        <button class="modal-close" onclick="cerrarModal()">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id"/>
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input type="text" id="edit-nombre" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="edit-email" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <input type="password" id="edit-pass" class="form-input" placeholder="Dejar vacío para no cambiar"/>
+        </div>
+        <div id="msg-edit" class="form-msg"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="guardarEdicion()">Guardar cambios</button>
+        <button class="btn-ghost" onclick="cerrarModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR PRODUCTO -->
+  <div class="modal-overlay" id="modal-producto-overlay" onclick="cerrarModalProducto()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Editar Producto</h3>
+        <button class="modal-close" onclick="cerrarModalProducto()">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-prod-id"/>
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input type="text" id="edit-prod-nombre" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descripción</label>
+          <input type="text" id="edit-prod-desc" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Precio</label>
+          <input type="number" id="edit-prod-precio" class="form-input" min="0" step="100"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stock</label>
+          <input type="number" id="edit-prod-stock" class="form-input" min="0"/>
+        </div>
+        <div id="msg-edit-prod" class="form-msg"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="guardarEdicionProducto()">Guardar cambios</button>
+        <button class="btn-ghost" onclick="cerrarModalProducto()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

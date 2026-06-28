@@ -1,0 +1,5 @@
+mysql
+flask
+mysql-connector-python
+flask-login
+flask-cors
